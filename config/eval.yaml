@@ -1,0 +1,4 @@
+# Path to the UTMOS22 strong checkpoint (download from https://github.com/sarulab-speech/UTMOS22)
+# and set the absolute path here before running evaluation.
+Utmos:
+  model_path: /path/to/utmos22_strong.pt

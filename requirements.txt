@@ -1,0 +1,38 @@
+# === Core Deep Learning Frameworks (Install via official PyTorch index-url for matching CUDA) ===
+torch==2.7.1+cu128
+torchaudio==2.7.1+cu128
+pytorch_lightning==2.6.0
+transformers==4.57.3
+einops==0.8.2
+
+# === Custom Alignment & Decoding Ops (Install pre-built .whl matching PyTorch & CUDA versions) ===
+# k2==1.24.4.dev20250605+cuda12.8.torch2.7.1
+
+# === Speech, Audio Processing & ASR Evaluation ===
+descript_audiotools==0.7.2
+lhotse==1.32.1
+librosa==0.11.0
+soundfile==0.12.1
+pydub==0.25.1
+funasr==1.4.28
+jiwer==4.0.0
+pesq==0.0.4
+pystoi==0.4.1
+zhconv==1.4.3
+zhon==2.1.1
+
+# === Data Loading, Configuration & Utilities ===
+webdataset==1.0.2
+braceexpand==0.1.7
+omegaconf==2.3.0
+argbind==0.3.9
+PyYAML==6.0.4
+loguru==0.8.0
+tqdm==4.67.1
+packaging==24.2
+
+# === Scientific Computing & Visualization ===
+numpy==2.5.5
+scipy==1.18.1
+pandas==3.1.1
+matplotlib==3.11.2

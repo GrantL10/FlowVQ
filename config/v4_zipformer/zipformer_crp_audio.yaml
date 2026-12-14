@@ -1,0 +1,63 @@
+########### CRP Audio-Domain Stage-2 Fine-tuning Config for ZipVoice ###########
+
+name: ZipVoice
+config:
+  # Model parameters identical to stage-1 zipformer.yaml
+  fm_decoder_downsampling_factor: [1,2,4,2,1]
+  fm_decoder_num_layers: [1,1,2,2,2]
+  fm_decoder_cnn_module_kernel: [31,15,7,15,31]
+  fm_decoder_feedforward_dim: 1024
+  fm_decoder_num_heads: 16
+  fm_decoder_dim: 1024
+  text_encoder_num_layers: 2
+  text_encoder_feedforward_dim: 768
+  text_encoder_cnn_module_kernel: 9
+  text_encoder_num_heads: 4
+  text_encoder_dim: 512
+  query_head_dim: 32
+  value_head_dim: 12
+  pos_head_dim: 4
+  pos_dim: 48
+  time_embed_dim: 1024
+  text_embed_dim: 1024
+  feat_dim: 1024
+
+feature:
+  sampling_rate: 16000
+  type: vocos
+
+n_steps: 10
+
+crp:
+  n_steps: 10           # ODE steps during CRP training
+  solver: euler
+
+  # ---- Perceptual loss mode ----
+  #   hybrid    : SpecMagSisnrLoss (70·mag + 30·ri + sisnr)
+  #   mel       : MultiScaleSTFT + 0.1·MelSpec(7 scales)
+  #   melphase  : MultiScaleSTFT + 0.1·Mel + 0.01·Phase(IP+GD+PTD)
+  #   stft      : MultiScaleSTFT only
+  #   sisdr     : SI-SDR only
+  #   full      : All combined
+  loss_type: hybrid
+
+  # Optional: feature-space regularization
+  feat_mse_weight: 1.0    # feature MSE weight
+  feat_cos_weight: 0.1    # feature cosine weight
+
+# Training parameters
+num_epoches: 10
+condition_drop_ratio: 0.8
+batch_size: 64  # args.flow.batch_size
+
+optimizer:
+  name: AdamW
+  config:
+    lr: 5e-6              # very low lr for CRP fine-tuning
+    betas: [0.9, 0.99]
+    eps: 1.0e-6
+lr_scheduler:
+  name: ExponentialLR
+  config:
+    gamma: 0.9995
+validation_interval: 10

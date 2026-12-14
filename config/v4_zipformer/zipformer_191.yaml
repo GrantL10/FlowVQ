@@ -1,0 +1,40 @@
+name: ZipVoice
+config:
+  fm_decoder_downsampling_factor: [1,2,4,2,1]
+  fm_decoder_num_layers: [1,1,2,2,3]
+  fm_decoder_cnn_module_kernel: [31,15,7,15,31]
+  fm_decoder_feedforward_dim: 1280
+  fm_decoder_num_heads: 16
+  fm_decoder_dim: 1024
+  text_encoder_num_layers: 2
+  text_encoder_feedforward_dim: 1024
+  text_encoder_cnn_module_kernel: 9
+  text_encoder_num_heads: 4
+  text_encoder_dim: 512
+  query_head_dim: 32
+  value_head_dim: 12
+  pos_head_dim: 4
+  pos_dim: 48
+  time_embed_dim: 1024
+  text_embed_dim: 1024
+  feat_dim: 1024
+feature:
+  sampling_rate: 16000
+  type: vocos
+# 191M
+
+condition_drop_ratio: 0.5
+
+batch_size: 84
+
+base_lr: 0.02
+n_steps: 15
+num_epoches: 50
+validation_interval: 10
+
+lr_scheduler:
+  lr_batches: 7500
+  lr_hours: 0
+  lr_epochs: 8
+  warmup_batches: 1000
+  warmup_start: 0.5
