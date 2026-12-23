@@ -3,6 +3,7 @@
 [![SLT 2026](https://img.shields.io/badge/SLT-2026-1f6feb.svg)](#)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![GitHub](https://img.shields.io/badge/Code-GitHub-black.svg)](https://github.com/fsijphfsfhuiawe/FlowVQ)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.34177-b31b1b.svg)](https://arxiv.org/abs/2612.34177)
 
 **FlowVQ: A Flow-based Speech Quantification and Reconstruction Method for Neural Codec in Speech Communication**
 
@@ -147,6 +148,15 @@ This codebase is built upon [X-Codec](https://github.com/zhenye234/xcodec), [DAC
   author={Liao, Yifan and Li, Gang and Liu, Chenyu and Sun, Xingwei and Niu, Yadong and Dinkel, Heinrich and Yang, Yuhong and Tu, Weiping and Luan, Jian},
   booktitle={IEEE Spoken Language Technology Workshop (SLT)},
   year={2026}
+}
+@misc{liao2026flowvqflowbasedspeechquantification,
+      title={FlowVQ: A Flow-based Speech Quantification and Reconstruction Method for Neural Codec in Speech Communication}, 
+      author={Yifan Liao and Gang Li and Chenyu Liu and Xingwei Sun and Yadong Niu and Heinrich Dinkel and Yuhong Yang and Weiping Tu and Jian Luan},
+      year={2026},
+      eprint={2612.34177},
+      archivePrefix={arXiv},
+      primaryClass={eess.AS},
+      url={https://arxiv.org/abs/2612.34177}, 
 }
 ```
 
